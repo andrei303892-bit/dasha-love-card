@@ -3,160 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff5f5">
-  <title>Для Даши — с любовью</title>
+  <meta name="theme-color" content="#fff4f3">
+  <meta name="description" content="Небольшое признание, написанное специально для тебя, Даша.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Для тебя, Даша 💌">
+  <meta property="og:description" content="Тут есть кое-что, что я давно хотел сказать…">
+  <title>Для тебя, Даша 💌</title>
   <style>
-    :root {
-      color-scheme: light;
-      font-family: Georgia, "Times New Roman", serif;
-      color: #562d3a;
-      background: #fff5f5;
-    }
-
+    :root { color-scheme: light; font-family: Georgia, 'Times New Roman', serif; }
     * { box-sizing: border-box; }
-
     body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 12% 18%, #ffe1e7 0, transparent 34%),
-        radial-gradient(ellipse at 90% 86%, #f9dce6 0, transparent 36%),
-        #fff8f6;
+      min-height: 100svh; margin: 0; display: grid; place-items: center; padding: 24px;
+      color: #593941; background: radial-gradient(ellipse at 15% 15%, #ffe1e7 0, transparent 38%),
+        radial-gradient(ellipse at 85% 85%, #ffe8d9 0, transparent 38%), #fff7f2;
+      overflow-x: hidden;
     }
-
+    .sparkle { position: fixed; color: #e6a3aa; opacity: .55; font-size: 22px; animation: drift 5s ease-in-out infinite; pointer-events: none; }
+    .s1 { top: 12%; left: 12%; } .s2 { top: 22%; right: 13%; animation-delay: -2s; font-size: 16px; }
+    .s3 { bottom: 13%; left: 17%; animation-delay: -3s; font-size: 17px; } .s4 { bottom: 19%; right: 12%; animation-delay: -1s; }
     .card {
-      position: relative;
-      width: min(100%, 520px);
-      padding: clamp(32px, 8vw, 58px) clamp(24px, 7vw, 50px);
-      text-align: center;
-      border: 1px solid #f3d9df;
-      border-radius: 28px;
-      background: rgb(255 255 255 / 88%);
-      box-shadow: 0 22px 70px rgb(124 56 77 / 12%);
-      animation: arrive 900ms ease-out both;
+      width: min(100%, 440px); padding: 48px 34px 40px; text-align: center; position: relative;
+      border: 1px solid #f3d9d4; border-radius: 28px; background: rgba(255,255,255,.82);
+      box-shadow: 0 24px 70px rgba(139, 77, 82, .13); backdrop-filter: blur(8px);
     }
-
-    .heart {
-      margin: 0 0 16px;
-      color: #d65b78;
-      font-family: system-ui, sans-serif;
-      font-size: 42px;
-      animation: beat 1.7s ease-in-out infinite;
-    }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      color: #a76b7b;
-      font: 600 12px/1.4 system-ui, sans-serif;
-      letter-spacing: .2em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      color: #733b4d;
-      font-size: clamp(38px, 10vw, 54px);
-      font-weight: 400;
-    }
-
-    .divider {
-      width: 54px;
-      height: 1px;
-      margin: 26px auto;
-      background: #e8b9c5;
-    }
-
-    .intro, .message {
-      font-size: 18px;
-      line-height: 1.75;
-    }
-
-    .intro { margin: 0; }
-
-    button {
-      margin-top: 26px;
-      padding: 13px 22px;
-      border: 0;
-      border-radius: 999px;
-      color: white;
-      background: #c95773;
-      font: 600 15px system-ui, sans-serif;
-      cursor: pointer;
-      transition: transform 160ms ease, background 160ms ease;
-    }
-
-    button:hover {
-      transform: translateY(-2px);
-      background: #ad405d;
-    }
-
-    button:focus-visible {
-      outline: 3px solid #e8a9b8;
-      outline-offset: 4px;
-    }
-
-    .message {
-      margin: 24px 0 0;
-      animation: arrive 500ms ease-out both;
-    }
-
-    .message[hidden] { display: none; }
-
-    .signature {
-      margin: 24px 0 0;
-      color: #a76b7b;
-      font-size: 16px;
-      font-style: italic;
-    }
-
-    @keyframes arrive {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.12); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-      }
-    }
+    .seal { width: 66px; height: 66px; margin: 0 auto 22px; display: grid; place-items: center; border-radius: 50%; background: #fff0ef; font-size: 30px; }
+    .eyebrow { margin: 0 0 10px; color: #b8797f; font: 600 11px/1.4 system-ui, sans-serif; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(32px, 8vw, 42px); font-weight: 500; letter-spacing: -.04em; }
+    .intro { margin: 16px auto 26px; max-width: 290px; color: #85686a; font-size: 17px; line-height: 1.65; }
+    button { border: 0; border-radius: 999px; padding: 14px 24px; color: white; background: #bc737c; font: 600 14px system-ui, sans-serif; cursor: pointer; box-shadow: 0 8px 20px #bc737c33; transition: transform .2s, background .2s; }
+    button:hover { transform: translateY(-2px); background: #a95f6a; }
+    button:focus-visible { outline: 3px solid #8e4f59; outline-offset: 4px; }
+    .letter { display: none; margin: 26px auto 0; padding-top: 23px; border-top: 1px solid #f1dfdb; animation: appear .5s ease both; }
+    .letter.open { display: block; }
+    .letter p { margin: 0 0 14px; font-size: 17px; line-height: 1.75; }
+    .signoff { color: #b8797f; font-style: italic; }
+    @keyframes drift { 50% { transform: translateY(-9px) rotate(8deg); } }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 420px) { .card { padding: 40px 25px 32px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
   </style>
 </head>
 <body>
+  <span class="sparkle s1" aria-hidden="true">♡</span><span class="sparkle s2" aria-hidden="true">✦</span>
+  <span class="sparkle s3" aria-hidden="true">♡</span><span class="sparkle s4" aria-hidden="true">✦</span>
   <main class="card">
-    <p class="heart" aria-hidden="true">♥</p>
-    <p class="eyebrow">Маленькое признание</p>
-    <h1>Даша</h1>
-    <div class="divider" aria-hidden="true"></div>
-    <p class="intro">Для тебя — несколько слов, которые давно хотелось сказать.</p>
-    <button id="reveal" type="button" aria-expanded="false" aria-controls="message">
-      Открыть признание
-    </button>
-    <p class="message" id="message" hidden>
-      Ты делаешь обычные дни светлее, а любую улыбку — особенной.
-      Я очень дорожу тобой и хочу, чтобы ты знала: ты мне правда нравишься.
-    </p>
-    <p class="signature">С теплом и нежностью ♥</p>
+    <div class="seal" aria-hidden="true">💌</div>
+    <p class="eyebrow">маленькое письмо для тебя</p>
+    <h1>Даша, это тебе</h1>
+    <p class="intro">Есть слова, которые хочется сказать не между делом, а красиво и от всего сердца.</p>
+    <button id="open-letter" type="button" aria-expanded="false" aria-controls="letter">Открыть письмо</button>
+    <section class="letter" id="letter" aria-live="polite">
+      <p>Даша, ты для меня — человек, рядом с которым мир становится теплее и светлее.</p>
+      <p>Мне очень нравишься ты: твоя улыбка, твой характер и то особенное чувство, которое появляется, когда мы рядом.</p>
+      <p>Я хотел сказать просто и честно: <strong>ты мне очень дорога, и я в тебя влюблён.</strong></p>
+      <p class="signoff">С нежностью и большим волнением ♡</p>
+    </section>
   </main>
   <script>
-    const revealButton = document.querySelector("#reveal");
-    const message = document.querySelector("#message");
-
-    revealButton.addEventListener("click", () => {
-      message.hidden = false;
-      revealButton.setAttribute("aria-expanded", "true");
-      revealButton.textContent = "Признание открыто ♥";
-      revealButton.disabled = true;
+    const button = document.querySelector('#open-letter');
+    const letter = document.querySelector('#letter');
+    button.addEventListener('click', () => {
+      letter.classList.add('open');
+      button.setAttribute('aria-expanded', 'true');
+      button.textContent = 'Письмо открыто ♡';
+      button.disabled = true;
     });
   </script>
 </body>
