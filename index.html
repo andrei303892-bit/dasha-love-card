@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f5">
+  <title>Для Даши — с любовью</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #562d3a;
+      background: #fff5f5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 18%, #ffe1e7 0, transparent 34%),
+        radial-gradient(ellipse at 90% 86%, #f9dce6 0, transparent 36%),
+        #fff8f6;
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 520px);
+      padding: clamp(32px, 8vw, 58px) clamp(24px, 7vw, 50px);
+      text-align: center;
+      border: 1px solid #f3d9df;
+      border-radius: 28px;
+      background: rgb(255 255 255 / 88%);
+      box-shadow: 0 22px 70px rgb(124 56 77 / 12%);
+      animation: arrive 900ms ease-out both;
+    }
+
+    .heart {
+      margin: 0 0 16px;
+      color: #d65b78;
+      font-family: system-ui, sans-serif;
+      font-size: 42px;
+      animation: beat 1.7s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #a76b7b;
+      font: 600 12px/1.4 system-ui, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #733b4d;
+      font-size: clamp(38px, 10vw, 54px);
+      font-weight: 400;
+    }
+
+    .divider {
+      width: 54px;
+      height: 1px;
+      margin: 26px auto;
+      background: #e8b9c5;
+    }
+
+    .intro, .message {
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .intro { margin: 0; }
+
+    button {
+      margin-top: 26px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: #c95773;
+      font: 600 15px system-ui, sans-serif;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #ad405d;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #e8a9b8;
+      outline-offset: 4px;
+    }
+
+    .message {
+      margin: 24px 0 0;
+      animation: arrive 500ms ease-out both;
+    }
+
+    .message[hidden] { display: none; }
+
+    .signature {
+      margin: 24px 0 0;
+      color: #a76b7b;
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <p class="heart" aria-hidden="true">♥</p>
+    <p class="eyebrow">Маленькое признание</p>
+    <h1>Даша</h1>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="intro">Для тебя — несколько слов, которые давно хотелось сказать.</p>
+    <button id="reveal" type="button" aria-expanded="false" aria-controls="message">
+      Открыть признание
+    </button>
+    <p class="message" id="message" hidden>
+      Ты делаешь обычные дни светлее, а любую улыбку — особенной.
+      Я очень дорожу тобой и хочу, чтобы ты знала: ты мне правда нравишься.
+    </p>
+    <p class="signature">С теплом и нежностью ♥</p>
+  </main>
+  <script>
+    const revealButton = document.querySelector("#reveal");
+    const message = document.querySelector("#message");
+
+    revealButton.addEventListener("click", () => {
+      message.hidden = false;
+      revealButton.setAttribute("aria-expanded", "true");
+      revealButton.textContent = "Признание открыто ♥";
+      revealButton.disabled = true;
+    });
+  </script>
+</body>
+</html>
